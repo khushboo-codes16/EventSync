@@ -1,0 +1,16 @@
+{
+  "name": "eventpro-automation",
+  "version": "1.0.0",
+  "description": "AI-Powered Event Reporting Tool with MongoDB Integration",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "live-server --port=3001 client",
+    "start": "cd server && npm start",
+    "install-all": "npm install && cd server && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "live-server": "^1.2.2"
+  }
+}

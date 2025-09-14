@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENTSYNC PRO</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-sync-alt"></i> EVENTSYNC PRO</h1>
+            <p class="subtitle">Automated Event Reporting System</p>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab-button active" data-tab="create">Create New Report</button>
+            <button class="tab-button" data-tab="saved">Saved Reports</button>
+        </div>
+        
+        <div class="tab-content active" id="create-tab">
+            <div class="main-content">
+                <section class="card">
+                    <h2 class="section-title"><i class="fas fa-edit"></i> Event Details</h2>
+                    
+                    <form id="eventReportForm">
+                        <div class="form-group">
+                            <label for="eventName"><i class="fas fa-calendar-alt"></i> Event Name</label>
+                            <input type="text" id="eventName" required placeholder="Enter event name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventDate"><i class="fas fa-calendar-day"></i> Event Date</label>
+                            <input type="date" id="eventDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventLocation"><i class="fas fa-map-marker-alt"></i> Location</label>
+                            <input type="text" id="eventLocation" required placeholder="Enter event location">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="organizer"><i class="fas fa-user-tie"></i> Organizer</label>
+                            <input type="text" id="organizer" required placeholder="Enter organizer name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventType"><i class="fas fa-tag"></i> Event Type</label>
+                            <select id="eventType">
+                                <option value="conference">Conference</option>
+                                <option value="seminar">Seminar</option>
+                                <option value="workshop">Workshop</option>
+                                <option value="meeting">Meeting</option>
+                                <option value="networking">Networking Event</option>
+                                <option value="webinar">Webinar</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventDescription"><i class="fas fa-align-left"></i> Event Description</label>
+                            <textarea id="eventDescription" placeholder="Describe the event purpose, activities, and any notable moments..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="imageUpload"><i class="fas fa-images"></i> Upload Event Photos</label>
+                            <div class="image-upload" id="imageUpload">
+                                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                <p>Click or drag images to upload</p>
+                                <p class="small">AI will analyze images to enhance your report</p>
+                                <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+                            </div>
+                            
+                            <div class="image-preview" id="imagePreview"></div>
+                        </div>
+                        
+                        <button type="button" id="generateReport" class="btn btn-generate">
+                            <i class="fas fa-magic"></i> Generate Report
+                        </button>
+                    </form>
+                </section>
+                
+                <section class="card">
+                    <h2 class="section-title"><i class="fas fa-file-alt"></i> Report Preview</h2>
+                    
+                    <div id="reportOutput" class="report-output">
+                        <p class="placeholder-text">
+                            <i class="fas fa-robot"></i>
+                            Your AI-generated report will appear here
+                        </p>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button type="button" id="saveReport" class="btn btn-save" disabled>
+                            <i class="fas fa-save"></i> Save to Database
+                        </button>
+                        <button type="button" id="downloadReport" class="btn btn-download" disabled>
+                            <i class="fas fa-download"></i> Download Report
+                        </button>
+                        <button type="button" id="shareReport" class="btn btn-share" disabled>
+                            <i class="fas fa-share-alt"></i> Share Report
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="saved-tab">
+            <div class="card">
+                <h2 class="section-title"><i class="fas fa-history"></i> Saved Reports</h2>
+                <div class="filter-options">
+                    <input type="text" id="searchReports" placeholder="Search reports...">
+                    <select id="filterType">
+                        <option value="">All Event Types</option>
+                        <option value="conference">Conference</option>
+                        <option value="seminar">Seminar</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="meeting">Meeting</option>
+                        <option value="networking">Networking</option>
+                        <option value="webinar">Webinar</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div id="savedReportsList" class="saved-reports-list">
+                    <p class="placeholder-text">
+                        <i class="fas fa-database"></i>
+                        No saved reports found
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add this after the Event Details form but before the Generate Report button -->
+        <div class="form-group">
+            <label for="reportTemplate"><i class="fas fa-layer-group"></i> Report Template</label>
+            <select id="reportTemplate">
+                <option value="default">Default Template</option>
+                <option value="professional">Professional</option>
+                <option value="academic">Academic</option>
+                <option value="creative">Creative</option>
+                <option value="minimalist">Minimalist</option>
+            </select>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3 class="feature-title">Cloud Database</h3>
+                <p>All your reports are saved in MongoDB Atlas for future access</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <h3 class="feature-title">Export Options</h3>
+                <p>Download reports as PDF, Word, or text files with one click</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-share"></i>
+                </div>
+                <h3 class="feature-title">Easy Sharing</h3>
+                <p>Share reports via email or upload directly to cloud storage</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3 class="feature-title">Report History</h3>
+                <p>Access and manage all your previously created reports</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>EVENTSYNC PRO &copy; 2023 | Powered by MongoDB Atlas</p>
+        </footer>
+    </div>
+
+    <!-- Modal for report actions -->
+    <div id="actionModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Report Actions</h2>
+            <div id="modalBody">
+                <div class="modal-actions">
+                    <button class="modal-btn" data-action="pdf">
+                        <i class="fas fa-file-pdf"></i> Download as PDF
+                    </button>
+                    <button class="modal-btn" data-action="doc">
+                        <i class="fas fa-file-word"></i> Download as DOC
+                    </button>
+                    <button class="modal-btn" data-action="drive">
+                        <i class="fab fa-google-drive"></i> Upload to Google Drive
+                    </button>
+                    <button class="modal-btn" data-action="email">
+                        <i class="fas fa-envelope"></i> Send via Email
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/report-generator.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
